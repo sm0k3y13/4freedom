@@ -9,3 +9,6 @@ Permission is hereby granted, free of charge, to any individual or non-governmen
 3. No Government Use or Affiliation: No local, state, federal, military, intelligence, law enforcement, or international government agency, contractor, or entity may use, adopt, manufacture, modify, or integrate the Work or any physical builds derived from it for any purpose.
 4. Attribution: The above copyright notice and this permission notice shall be included in all copies, builds, or substantial portions of the Work.
 THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE WORK OR THE USE OR OTHER DEALINGS IN THE WORK.
+• What it is: A short summary of the open-source phone housing/hardware design.
+• Compatibility: Which phone models or internal components fit inside.
+• Build & Print Notes: Recommended filament/materials, infill, supports, or hardware (screws, inserts) needed to assemble it.
