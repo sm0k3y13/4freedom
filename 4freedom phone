@@ -1,0 +1,150 @@
+mkdir -p ~/4-freedom/hardware && cd ~/4-freedom
+
+# 1. Create the full project manifesto & blueprint (README.md)
+cat << 'EOF' > README.md
+# 4 Freedom — The People's Open-Source Smartphone
+
+> **Open Hardware. Open Software. Owned by No One Except the Person Holding It.**
+
+**4 Freedom** is a community-driven, open-source smartphone initiative born in Lakewood, Colorado. Named after the Four Essential Freedoms of Free Software, **4 Freedom** is designed from the ground up to deliver modern flagship speed, zero Google lock-in, sustainable hemp materials, and complete user ownership.
+
+---
+
+## Why 4 Freedom Exists
+* **Immune to the 2027 App Lockdown:** With centralized app stores and Google Play Services enforcing strict developer ID checks and sideloading restrictions in 2027, **4 Freedom** ships with **zero Google Mobile Services (GMS)**—giving users unrestricted, instant APK and F-Droid installs forever.
+* **True User Sovereignty:** No corporate accounts, no telemetry, no locked bootloaders, and no pre-installed bloatware. The phone ships with an **unlocked bootloader** out of the box and full user-controlled `su` (root) capability.
+* **Sustainable Hemp Hardware:** Instead of disposable glued-together glass and plastic, **4 Freedom** uses an open-source, flat **pressed-hemp backplate** sealed with a waterborne acrylic clear coat and fastened with exposed Torx screws—paired with 100% plastic-free hemp paper packaging.
+* **Open-Book, People-First Economics:** Built around transparent cost-plus pricing that covers fair local assembly wages, worker healthcare, and parts—with excess revenue directed straight back into upstream open-source projects (LineageOS, F-Droid, postmarketOS).
+
+---
+
+## Hardware Architecture
+### Prototype #1 (Solo Bench Build — Available Now)
+* **Donor Logic Board:** Used/recycled **Nothing Phone (1)** (`Spacewar`, Snapdragon 778G+) or **CMF Phone 1**—delivering fast flagship-class responsiveness, official bootloader unlocking, and existing LineageOS / postmarketOS support without multi-million-dollar silicon NDAs.
+* **Rear Housing:** 2.0 mm CNC-routed or 3D-printed hemp composite backplate (`hardware/4freedom-np1-backplate.scad`), sealed with 2 coats of satin waterborne polyurethane-acrylic and mounted with exposed Torx screws.
+
+### Production Target (Modular Open Carrier)
+* **Compute:** Flagship ARM or RISC-V System-on-Module (SoM) mounted on a `CERN-OHL` open-source carrier board.
+* **Open-Source Wi-Fi:** Dedicated PCIe/M.2 **MediaTek MT7921K / MT7922** Wi-Fi 6E module running the 100% open-source mainline `mt76` kernel driver.
+* **Chassis:** CNC-milled aluminum mid-frame (for passive heat dissipation and port durability) + replaceable acrylic-sealed hemp backplate.
+
+---
+
+## Software Stack & The Hemp Paper Insert
+**4 Freedom** ships with a **100% unmodified, vanilla AOSP / LineageOS** build—zero Google apps, zero custom tracking wizards, and zero pre-installed third-party app stores.
+
+Instead of forcing software onto `/system`, every phone ships in a **hemp paper box** containing a printed **hemp paper setup card** (`PAPER_INSERT.md`) with:
+1. Direct HTTPS link & SHA-256 verification hash to download **F-Droid** or **Obtainium** at the owner's discretion.
+2. Clear instructions for managing the unlocked bootloader and enabling user-controlled `su` root access.
+
+---
+
+## Licensing & Public Commons Protection
+* **Hardware Designs (`hardware/`):** Licensed under **CERN Open Hardware Licence Version 2 - Strongly Reciprocal (`CERN-OHL-S-2.0`)**. Anyone may build, modify, and sell this hardware, provided all modifications remain 100% open source.
+* **Name & Prior Art (`TRADEMARKS.md`):** Released into the public commons for all open-source builders so no corporation or patent troll can ever lock down the **4 Freedom** name or hemp-acrylic enclosure design.
+EOF
+
+# 2. Create the anti-monopoly name & prior-art declaration (TRADEMARKS.md)
+cat << 'EOF' > TRADEMARKS.md
+# 4 Freedom — Open Name & Public Commons Declaration
+
+The name **"4 Freedom"** and its associated project marks are released for the public good so that no corporation, individual, or entity may monopolize, restrict, or exclusively register them for open-source mobile hardware or free software.
+
+## Public Use & Anti-Monopoly Grant
+1. **Free for Open Builds:** Any person, collective, or manufacturer may freely use the name **"4 Freedom"** on hardware, enclosures, schematics, documentation, and operating system builds that remain 100% open-source (licensed under CERN-OHL, GPL, Apache 2.0, or CC-BY-SA) and ship without proprietary lock-in.
+2. **Prior Art Notice:** Public publication of this repository establishes worldwide prior art as of the initial commit timestamp, preventing exclusive trademark or patent claims over the "4 Freedom" name and open hemp-housing design.
+3. **No Warranty:** Independent builds using the "4 Freedom" name are provided by their respective builders without warranty.
+EOF
+
+# 3. Create the Hemp Paper Quick-Start Insert text (PAPER_INSERT.md)
+cat << 'EOF' > PAPER_INSERT.md
+# Welcome to 4 Freedom
+**This phone belongs 100% to you.**
+
+There are no corporate accounts, no tracking services, and no pre-installed app stores on this device. You decide what software runs on your hardware.
+
+## 1. Installing Open-Source Apps (Optional)
+To browse and install free, open-source apps without Google restrictions:
+1. Open the built-in web browser and go to **https://f-droid.org**
+2. Download **F-Droid.apk** and verify its SHA-256 checksum on the site.
+3. Tap the downloaded file and select **Install**.
+
+*(Alternative: Visit **https://github.com** to install apps directly from their open-source GitHub/Codeberg releases.)*
+
+## 2. Bootloader & Root (`su`) Freedom
+* Your bootloader is **unlocked** out of the box—no waiting periods or manufacturer permission codes required.
+* Full source code, housing CAD files, and kernel build trees are published at your project repository under **CERN-OHL-S-2.0** and **GPLv3**.
+EOF
+
+# 4. Create the Parametric OpenSCAD Hemp Backplate File
+cat << 'EOF' > hardware/4freedom-np1-backplate.scad
+// 4 Freedom Project - Open Hardware Backplate (CERN-OHL-S-2.0)
+// Sized for Nothing Phone (1) Donor Chassis (159.2mm x 75.8mm)
+// Adjust tolerances below for 3D-printed Hemp-PLA or CNC Pressed Hemp + Acrylic Coat
+
+$fn = 64;
+
+length = 158.8;       // mm (includes 0.2mm clearance for acrylic clear coat)
+width = 75.4;         // mm
+thickness = 2.0;      // mm
+corner_radius = 12.5; // mm
+
+// Camera Pill Cutout (Top-Left Vertical Dual Camera)
+cam_width = 16.5;
+cam_length = 38.0;
+cam_offset_x = 12.0;
+cam_offset_y = 11.0;
+
+// Exposed Torx Screw Holes
+screw_diameter = 1.8;
+screw_inset = 4.5;
+
+module rounded_plate(l, w, h, r) {
+    hull() {
+        for (x = [r, w - r]) {
+            for (y = [r, l - r]) {
+                translate([x, y, 0])
+                    cylinder(h = h, r = r);
+            }
+        }
+    }
+}
+
+module camera_cutout() {
+    translate([cam_offset_x, length - cam_offset_y - cam_length, -0.5])
+        hull() {
+            translate([cam_width/2, cam_width/2, 0])
+                cylinder(h = thickness + 1, r = cam_width/2);
+            translate([cam_width/2, cam_length - cam_width/2, 0])
+                cylinder(h = thickness + 1, r = cam_width/2);
+        }
+}
+
+module screw_holes() {
+    positions = [
+        [screw_inset, screw_inset + 8],
+        [width - screw_inset, screw_inset + 8],
+        [screw_inset, length - screw_inset - 8],
+        [width - screw_inset, length - screw_inset - 8],
+        [screw_inset, length / 2],
+        [width - screw_inset, length / 2]
+    ];
+    for (pos = positions) {
+        translate([pos[0], pos[1], -0.5])
+            cylinder(h = thickness + 1, d = screw_diameter);
+    }
+}
+
+difference() {
+    rounded_plate(length, width, thickness, corner_radius);
+    camera_cutout();
+    screw_holes();
+}
+EOF
+
+# 5. Download official CERN-OHL-S-2.0 License & initialize Git
+curl -sL https://ohwr.org -o LICENSE
+git init
+git add .
+git commit -m "Initial public release: 4 Freedom open hardware & prior art declaration"
+ls -la ~/4-freedom
