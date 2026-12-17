@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: LicenseRef-4freedom-NC-NoGov
+# Copyright (c) 2026 sm0k3y13
+# Licensed under the 4freedom Non-Commercial, Open-Access, Non-Government License.
+# See the LICENSE file in the root of this repository for full terms.
